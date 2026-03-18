@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Happy Birthday Bujji! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:#fce4ec;overflow-x:hidden;max-width:430px;margin:0 auto;position:relative;}
+#hbg{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;}
+.fhrt{position:absolute;bottom:-30px;animation:risefh linear infinite;opacity:0;}
+@keyframes risefh{0%{opacity:.7;transform:translateY(0) rotate(0deg);}100%{opacity:0;transform:translateY(-110vh) rotate(360deg);}}
+@keyframes bsway{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-20px) rotate(4deg);}}
+.sr{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.sr.in{opacity:1;transform:translateY(0);}
+#s1{min-height:100vh;background:linear-gradient(180deg,#ffc8dd 0%,#ffafcb 25%,#ffccd5 55%,#ffd6e4 80%,#ffe0eb 100%);display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative;}
+.s1-hearts{position:absolute;inset:0;pointer-events:none;}
+.s1h{position:absolute;font-size:1.9rem;animation:bop 3s ease-in-out infinite;}
+@keyframes bop{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.s1-text{text-align:center;padding:44px 20px 0;z-index:2;position:relative;}
+.s1-label{letter-spacing:6px;font-size:.68rem;color:#c9184a;font-weight:800;text-transform:uppercase;margin-bottom:3px;}
+.s1-title{font-family:'Dancing Script',cursive;font-size:3.2rem;color:#fff;line-height:1.05;text-shadow:0 2px 12px rgba(201,24,74,.3);margin-bottom:6px;}
+.s1-date{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:16px;}
+.s1-desc{font-size:.87rem;color:rgba(255,255,255,.9);line-height:1.7;max-width:270px;margin:0 auto 20px;}
+.s1-scroll{font-size:.8rem;color:rgba(255,255,255,.85);font-weight:700;}
+.s1-arr{display:block;animation:arrbounce 1s ease-in-out infinite;font-size:1.2rem;margin-top:3px;}
+@keyframes arrbounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+.s1-cat{position:relative;z-index:2;width:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;margin-top:8px;}
+.wave{display:block;width:100%;margin-bottom:-2px;}
+#s2{background:linear-gradient(160deg,#ff4d6d 0%,#ff6b84 40%,#ff8fa3 100%);padding:50px 24px 50px;text-align:center;position:relative;overflow:hidden;}
+#s2-cnv{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+.s2-star{position:absolute;font-size:1.4rem;z-index:2;}
+#s2 h2{font-family:'Dancing Script',cursive;font-size:2.6rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.15);margin-bottom:14px;position:relative;z-index:2;}
+#s2 p{color:rgba(255,255,255,.93);font-size:.93rem;line-height:1.75;max-width:300px;margin:0 auto 28px;position:relative;z-index:2;}
+.s2-cat{position:absolute;bottom:55px;left:50%;transform:translateX(-50%);opacity:.12;pointer-events:none;z-index:1;font-size:5rem;filter:blur(1px);}
+.s2-btn{background:#fff;color:#e91e63;border:none;border-radius:50px;padding:14px 40px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;position:relative;z-index:2;box-shadow:0 4px 20px rgba(233,30,99,.22);transition:transform .15s;}
+.s2-btn:hover{transform:scale(1.04);}
+#s3{background:linear-gradient(180deg,#f0e6ff 0%,#e8d5f5 50%,#ede0ff 100%);padding:52px 16px 60px;}
+#s3 h2{font-family:'Dancing Script',cursive;font-size:2.4rem;color:#9c27b0;text-align:center;margin-bottom:5px;}
+#s3 .s3sub{text-align:center;color:#9c27b0;font-size:.85rem;margin-bottom:30px;}
+.wcard{border-radius:20px;overflow:hidden;margin-bottom:20px;background:#fff;box-shadow:0 4px 20px rgba(173,73,225,.12);}
+.wcard-top{position:relative;width:100%;height:185px;overflow:hidden;}
+.wcard-top-plain{position:relative;width:100%;height:185px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:3.8rem;gap:8px;}
+.wnum{position:absolute;top:10px;left:10px;background:#ff4d6d;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;z-index:3;box-shadow:0 2px 8px rgba(255,77,109,.45);}
+.wcm{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#555;font-size:.72rem;font-weight:700;padding:5px 14px;border-radius:20px;white-space:nowrap;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.card-sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.csp{position:absolute;font-size:.9rem;animation:cspfly 1.5s ease forwards;}
+@keyframes cspfly{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-50px) scale(.5);}}
+.wcard-msg{background:linear-gradient(135deg,#fff5f8,#fce4ec);max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),padding .3s;text-align:center;font-style:italic;color:#444;font-size:.97rem;line-height:1.75;}
+.wcard-msg.open{max-height:160px;padding:20px 22px;}
+.wcard-btn{width:100%;padding:11px;background:linear-gradient(135deg,#fde8f0,#ede0ff);border:none;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:700;color:#9c27b0;cursor:pointer;letter-spacing:.3px;}
+#s4{background:linear-gradient(160deg,#ece0ff,#d9c0f0,#e8d5f5);padding:52px 20px 58px;text-align:center;}
+#s4 h2{font-family:'Dancing Script',cursive;font-size:2.3rem;color:#9c27b0;margin-bottom:28px;}
+.car-wrap{overflow:hidden;border-radius:22px;box-shadow:0 6px 28px rgba(156,39,176,.13);}
+.car-trk{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1);}
+.dcard{min-width:100%;background:#fff;padding:36px 26px;text-align:center;border-radius:22px;border:1.5px solid #f3e5ff;}
+.dcard-ico{font-size:3.2rem;margin-bottom:16px;}
+.dcard h3{font-family:'Dancing Script',cursive;font-size:1.95rem;color:#e91e63;margin-bottom:12px;}
+.dcard p{color:#555;font-size:.92rem;line-height:1.75;}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:20px;}
+.carb{width:38px;height:38px;border-radius:50%;border:2px solid #e91e63;background:#fff;color:#e91e63;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.carb:hover{background:#e91e63;color:#fff;}
+.cdots{display:flex;gap:8px;}
+.cdot{width:9px;height:9px;border-radius:50%;background:#ddd;transition:all .3s;}
+.cdot.on{background:#e91e63;transform:scale(1.35);}
+#s5{background:linear-gradient(160deg,#fff5fb,#ffe8f2,#fff0e8);padding:52px 22px 56px;text-align:center;position:relative;overflow:hidden;}
+.s5wm{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-around;pointer-events:none;z-index:0;overflow:hidden;}
+.s5wt{font-family:'Pacifico',cursive;font-size:2.8rem;background:linear-gradient(135deg,#ffc8dd,#ffcba4,#c8b6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.18;letter-spacing:2px;white-space:nowrap;}
+.s5bg{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:260px;opacity:.18;pointer-events:none;z-index:0;}
+#s5 h2{font-family:'Dancing Script',cursive;font-size:2.5rem;color:#e91e63;position:relative;z-index:1;margin-bottom:5px;}
+#s5 .s5sub{color:#bbb;font-size:.85rem;margin-bottom:26px;position:relative;z-index:1;}
+.s5labs{display:flex;justify-content:space-between;font-size:.6rem;font-weight:700;color:#ccc;margin-bottom:7px;position:relative;z-index:1;}
+.pbo{background:#efefef;border-radius:50px;height:16px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.06);position:relative;z-index:1;margin-bottom:28px;}
+.pbi{height:100%;width:0%;border-radius:50px;background:linear-gradient(90deg,#ffb3c6,#ff758f,#e91e63,#ffd700);transition:width .07s linear;}
+.hbwrap{position:relative;z-index:1;display:flex;justify-content:center;margin-bottom:16px;}
+.hbtn{background:linear-gradient(135deg,#ff6b8a,#e91e63);color:#fff;border:none;border-radius:50px;padding:14px 48px;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(233,30,99,.38);animation:hbglow 2s ease-in-out infinite;user-select:none;-webkit-user-select:none;}
+@keyframes hbglow{0%,100%{box-shadow:0 6px 24px rgba(233,30,99,.38);}50%{box-shadow:0 6px 40px rgba(233,30,99,.65);}}
+.s5res{font-size:.95rem;font-weight:800;color:#e91e63;min-height:24px;opacity:0;transition:opacity .5s;position:relative;z-index:1;}
+.s5res.show{opacity:1;}
+#s6{background:linear-gradient(180deg,#ffe4ed,#ffd6e4,#ffcce0);padding:52px 18px 56px;}
+#s6 h2{font-family:'Dancing Script',cursive;font-size:2.4rem;color:#e91e63;text-align:center;margin-bottom:5px;}
+#s6 .s6sub{text-align:center;color:#c2185b;font-size:.85rem;margin-bottom:22px;}
+.gstats{display:flex;gap:14px;justify-content:center;margin-bottom:18px;}
+.gsb{background:#fff;border-radius:16px;padding:10px 24px;text-align:center;box-shadow:0 4px 14px rgba(233,30,99,.1);min-width:80px;}
+.gsl{font-size:.68rem;color:#aaa;font-weight:700;text-transform:uppercase;}
+.gsv{font-size:2rem;font-weight:800;color:#e91e63;line-height:1.2;}
+.gsv.red{color:#f44336;animation:tshake .25s ease infinite;}
+@keyframes tshake{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+.gboard{background:#fff;border-radius:22px;width:100%;height:290px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(233,30,99,.12);}
+.pp{position:absolute;font-size:2rem;cursor:pointer;animation:ppop .2s ease;user-select:none;-webkit-user-select:none;}
+@keyframes ppop{from{transform:scale(0) rotate(-15deg);}to{transform:scale(1) rotate(0);}}
+.pburst{position:absolute;font-size:1.4rem;pointer-events:none;animation:pburstA .4s ease forwards;}
+@keyframes pburstA{0%{transform:scale(1);opacity:1;}100%{transform:scale(2.5);opacity:0;}}
+.gover-box{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;border-radius:22px;}
+.gover-box h3{font-family:'Dancing Script',cursive;font-size:2.2rem;color:#e91e63;margin-bottom:8px;}
+.gover-box p{color:#555;font-size:.88rem;line-height:1.65;margin-bottom:18px;}
+.pa-btn{background:linear-gradient(135deg,#ff6b8a,#e91e63);color:#fff;border:none;border-radius:50px;padding:12px 30px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(233,30,99,.3);}
+.balloon-row{position:relative;height:90px;margin-top:10px;}
+.balloon-row span{position:absolute;}
+#s7{background:linear-gradient(180deg,#ffe4ed 0%,#ffd8c2 45%,#fff8e6 100%);padding:70px 24px 60px;text-align:center;position:relative;overflow:hidden;min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.baloon{position:absolute;font-size:2rem;animation:bsway ease-in-out infinite;}
+.triple-hearts{display:flex;align-items:center;justify-content:center;margin-bottom:10px;position:relative;z-index:1;}
+.th{animation:bop 3s ease-in-out infinite;}
+.th:nth-child(2){animation-delay:.5s;}
+.th:nth-child(3){animation-delay:1s;}
+#s7 h2{font-family:'Pacifico',cursive;font-size:2.3rem;color:#ff7700;position:relative;z-index:1;margin-bottom:20px;text-shadow:0 2px 8px rgba(255,119,0,.15);}
+.s7msg{color:#555;font-size:.95rem;line-height:1.85;max-width:300px;margin-bottom:22px;position:relative;z-index:1;}
+.s7from{font-style:italic;color:#aaa;font-size:.87rem;position:relative;z-index:1;}
+.s7sig{font-family:'Dancing Script',cursive;font-size:2.1rem;color:#e91e63;font-weight:700;margin-top:4px;position:relative;z-index:1;}
+footer{background:linear-gradient(135deg,#e91e63,#c2185b);padding:28px 20px;text-align:center;}
+.fhico{font-size:1.5rem;margin-bottom:8px;}
+footer p{color:rgba(255,255,255,.92);font-size:.88rem;margin-bottom:4px;}
+.fdate{font-family:'Dancing Script',cursive;font-size:1.4rem;color:#fff;}
+</style>
+</head>
+<body>
+<div id="hbg"></div>
+ 
+<section id="s1">
+  <div class="s1-hearts">
+    <span class="s1h" style="top:7%;left:13%;font-size:2rem;animation-delay:.2s;">🩷</span>
+    <span class="s1h" style="top:6%;left:56%;font-size:2.4rem;animation-delay:.7s;">❤️</span>
+    <span class="s1h" style="top:14%;right:10%;font-size:1.5rem;animation-delay:1.1s;">🩷</span>
+    <span class="s1h" style="top:22%;left:6%;font-size:1.2rem;animation-delay:.4s;">💕</span>
+    <span class="s1h" style="top:19%;right:22%;font-size:1rem;animation-delay:1.6s;">❤️</span>
+  </div>
+  <div class="s1-text sr">
+    <div class="s1-label">HAPPY BIRTHDAY</div>
+    <h1 class="s1-title">Nee Thaan<br>En Bujji!</h1>
+    <div class="s1-date">March 18th, 2026</div>
+    <p class="s1-desc">En life la irukkura most adorable person ku — en heart ah flutter panra En Bujji ku oru special page!</p>
+    <div class="s1-scroll">Surprises paakka scroll karo!<span class="s1-arr">⌄</span></div>
+  </div>
+  <div class="s1-cat">
+    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;">
+      <ellipse cx="200" cy="285" rx="170" ry="18" fill="rgba(255,150,175,.2)"/>
+      <ellipse cx="248" cy="220" rx="75" ry="70" fill="#d4d4d4"/>
+      <circle cx="252" cy="140" r="62" fill="#dedede"/>
+      <ellipse cx="210" cy="95" rx="19" ry="24" fill="#cacaca"/>
+      <ellipse cx="295" cy="92" rx="19" ry="24" fill="#cacaca"/>
+      <ellipse cx="210" cy="95" rx="11" ry="14" fill="#ffb3c6"/>
+      <ellipse cx="295" cy="92" rx="11" ry="14" fill="#ffb3c6"/>
+      <circle cx="235" cy="137" r="8.5" fill="#fff"/><circle cx="268" cy="137" r="8.5" fill="#fff"/>
+      <circle cx="237" cy="138" r="5" fill="#444"/><circle cx="270" cy="138" r="5" fill="#444"/>
+      <circle cx="239" cy="136" r="2" fill="#fff"/><circle cx="272" cy="136" r="2" fill="#fff"/>
+      <ellipse cx="225" cy="153" rx="12" ry="7" fill="#ffb3c6" opacity=".55"/>
+      <ellipse cx="278" cy="153" rx="12" ry="7" fill="#ffb3c6" opacity=".55"/>
+      <ellipse cx="251" cy="155" rx="5" ry="4" fill="#ff758f"/>
+      <path d="M243 161 Q251 170 260 161" stroke="#ff758f" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <line x1="215" y1="155" x2="243" y2="157" stroke="#999" stroke-width="1.2" opacity=".5"/>
+      <line x1="215" y1="161" x2="243" y2="161" stroke="#999" stroke-width="1.2" opacity=".5"/>
+      <line x1="259" y1="157" x2="287" y2="155" stroke="#999" stroke-width="1.2" opacity=".5"/>
+      <line x1="259" y1="161" x2="287" y2="161" stroke="#999" stroke-width="1.2" opacity=".5"/>
+      <path d="M210 200 Q160 215 148 235" stroke="#cacaca" stroke-width="28" fill="none" stroke-linecap="round"/>
+      <ellipse cx="150" cy="222" rx="72" ry="68" fill="#f7eced"/>
+      <circle cx="145" cy="140" r="60" fill="#faf2f3"/>
+      <ellipse cx="104" cy="96" rx="18" ry="23" fill="#ede0e1"/><ellipse cx="188" cy="93" rx="18" ry="23" fill="#ede0e1"/>
+      <ellipse cx="104" cy="96" rx="10" ry="13" fill="#ffb3c6"/><ellipse cx="188" cy="93" rx="10" ry="13" fill="#ffb3c6"/>
+      <ellipse cx="104" cy="72" rx="26" ry="16" fill="#ffb3c6" transform="rotate(-18 104 72)"/>
+      <ellipse cx="104" cy="72" rx="26" ry="16" fill="#ffb3c6" transform="rotate(18 104 72)"/>
+      <circle cx="104" cy="72" r="9" fill="#ff758f"/>
+      <circle cx="90" cy="63" r="3" fill="#fff" opacity=".65"/><circle cx="98" cy="76" r="2.5" fill="#fff" opacity=".65"/>
+      <circle cx="116" cy="65" r="3" fill="#fff" opacity=".65"/><circle cx="112" cy="78" r="2" fill="#fff" opacity=".65"/>
+      <circle cx="128" cy="138" r="8.5" fill="#fff"/><circle cx="161" cy="138" r="8.5" fill="#fff"/>
+      <circle cx="130" cy="139" r="5" fill="#444"/><circle cx="163" cy="139" r="5" fill="#444"/>
+      <circle cx="132" cy="137" r="2" fill="#fff"/><circle cx="165" cy="137" r="2" fill="#fff"/>
+      <ellipse cx="116" cy="154" rx="12" ry="7" fill="#ffb3c6" opacity=".55"/>
+      <ellipse cx="172" cy="154" rx="12" ry="7" fill="#ffb3c6" opacity=".55"/>
+      <ellipse cx="145" cy="156" rx="5" ry="4" fill="#ff758f"/>
+      <path d="M137 162 Q145 171 153 162" stroke="#ff758f" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <line x1="109" y1="156" x2="137" y2="158" stroke="#999" stroke-width="1.2" opacity=".5"/>
+      <line x1="109" y1="162" x2="137" y2="162" stroke="#999" stroke-width="1.2" opacity=".5"/>
+      <line x1="153" y1="158" x2="181" y2="156" stroke="#999" stroke-width="1.2" opacity=".5"/>
+      <line x1="153" y1="162" x2="181" y2="162" stroke="#999" stroke-width="1.2" opacity=".5"/>
+    </svg>
+  </div>
+  <svg class="wave" viewBox="0 0 430 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,24 Q108,0 215,24 Q322,48 430,24 L430,48 L0,48Z" fill="#ff4d6d"/>
+  </svg>
+</section>
+ 
+<section id="s2">
+  <canvas id="s2-cnv"></canvas>
+  <span class="s2-star" style="top:18px;left:14px;">⭐</span>
+  <span class="s2-star" style="bottom:70px;right:16px;font-size:1rem;">⭐</span>
+  <div class="s2-cat">🐱🌹</div>
+  <div class="sr">
+    <h2>Nee Birthday Bujji da! 🎉</h2>
+    <p>En Bujji ku world la irukkura ella love um shower pannanum — adhaan inga vandhen! Nee thaan en ku sweetest person!</p>
+    <button class="s2-btn" onclick="burstC()">Celebration paarom! 🎊</button>
+  </div>
+  <svg class="wave" viewBox="0 0 430 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:40px;">
+    <path d="M0,24 Q108,48 215,24 Q322,0 430,24 L430,48 L0,48Z" fill="#f0e6ff"/>
+  </svg>
+</section>
+ 
+<section id="s3">
+  <h2 class="sr">Nee Yen En Bujji? 💕</h2>
+  <p class="s3sub sr">Oru oru card click pannu — sweet reasons theriyum!</p>
+  <div class="wcard sr">
+    <div class="wcard-top">
+      <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg" width="100%" height="185" style="display:block;">
+        <rect width="360" height="185" fill="#f5dba0"/>
+        <rect x="8" y="18" width="85" height="95" rx="5" fill="#c5e3f5" stroke="#a0784a" stroke-width="3"/>
+        <line x1="50" y1="18" x2="50" y2="113" stroke="#a0784a" stroke-width="2"/>
+        <line x1="8" y1="65" x2="93" y2="65" stroke="#a0784a" stroke-width="2"/>
+        <rect x="9" y="19" width="83" height="93" fill="rgba(220,240,255,.45)"/>
+        <circle cx="22" cy="34" r="4" fill="#fff"/><circle cx="38" cy="48" r="3" fill="#fff"/><circle cx="60" cy="30" r="3.5" fill="#fff"/>
+        <rect x="110" y="100" width="14" height="50" rx="2" fill="#e74c3c"/>
+        <rect x="125" y="106" width="12" height="44" rx="2" fill="#3498db"/>
+        <rect x="138" y="103" width="13" height="47" rx="2" fill="#2ecc71"/>
+        <rect x="152" y="100" width="12" height="50" rx="2" fill="#9b59b6"/>
+        <rect x="46" y="138" width="30" height="24" rx="5" fill="#fff" stroke="#e0e0e0" stroke-width="1.5"/>
+        <ellipse cx="61" cy="138" rx="14" ry="4" fill="#e0e0e0"/>
+        <rect x="262" y="55" width="90" height="90" rx="8" fill="#8B5E3C"/>
+        <rect x="273" y="66" width="68" height="68" rx="5" fill="#1a1a1a"/>
+        <ellipse cx="307" cy="126" rx="26" ry="10" fill="#ff6600"/>
+        <ellipse cx="307" cy="120" rx="18" ry="14" fill="#ff9900"/>
+        <ellipse cx="307" cy="115" rx="11" ry="9" fill="#ffcc00"/>
+        <text x="192" y="52" font-size="15" fill="#ff758f" opacity=".7">🩷</text>
+        <text x="222" y="38" font-size="11" fill="#ffb3c6" opacity=".6">❤️</text>
+        <ellipse cx="148" cy="168" rx="32" ry="20" fill="#f8eced"/>
+        <circle cx="148" cy="140" r="23" fill="#faf2f3"/>
+        <ellipse cx="131" cy="123" rx="9" ry="11" fill="#ede0e1"/><ellipse cx="165" cy="122" rx="9" ry="11" fill="#ede0e1"/>
+        <ellipse cx="131" cy="123" rx="5" ry="6.5" fill="#ffb3c6"/><ellipse cx="165" cy="122" rx="5" ry="6.5" fill="#ffb3c6"/>
+        <ellipse cx="131" cy="112" rx="12" ry="7" fill="#ffb3c6" transform="rotate(-15 131 112)"/>
+        <ellipse cx="131" cy="112" rx="12" ry="7" fill="#ffb3c6" transform="rotate(15 131 112)"/>
+        <circle cx="131" cy="112" r="5" fill="#ff758f"/>
+        <circle cx="141" cy="139" r="4.5" fill="#555"/><circle cx="156" cy="139" r="4.5" fill="#555"/>
+        <circle cx="142.5" cy="138" r="1.8" fill="#fff"/><circle cx="157.5" cy="138" r="1.8" fill="#fff"/>
+        <path d="M142 146 Q148 152 155 146" stroke="#ff758f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="135" cy="146" rx="7" ry="4.5" fill="#ffb3c6" opacity=".5"/>
+        <ellipse cx="161" cy="146" rx="7" ry="4.5" fill="#ffb3c6" opacity=".5"/>
+        <ellipse cx="214" cy="168" rx="30" ry="19" fill="#d0d0d0"/>
+        <circle cx="214" cy="141" r="21" fill="#d8d8d8"/>
+        <ellipse cx="199" cy="126" rx="8" ry="10" fill="#c8c8c8"/><ellipse cx="229" cy="125" rx="8" ry="10" fill="#c8c8c8"/>
+        <ellipse cx="199" cy="126" rx="4.5" ry="6" fill="#ffb3c6"/><ellipse cx="229" cy="125" rx="4.5" ry="6" fill="#ffb3c6"/>
+        <circle cx="208" cy="140" r="4" fill="#555"/><circle cx="221" cy="140" r="4" fill="#555"/>
+        <circle cx="209.5" cy="139" r="1.6" fill="#fff"/><circle cx="222.5" cy="139" r="1.6" fill="#fff"/>
+        <path d="M208 147 Q214 153 221 147" stroke="#ff758f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="202" cy="147" rx="6" ry="4" fill="#ffb3c6" opacity=".5"/>
+        <ellipse cx="226" cy="147" rx="6" ry="4" fill="#ffb3c6" opacity=".5"/>
+      </svg>
+      <div class="wnum">1</div><div class="wcm">Click me!</div>
+      <div class="card-sparks" id="sp1"></div>
+    </div>
+    <button class="wcard-btn" onclick="togW(this)">💕 Reason paakanum</button>
+    <div class="wcard-msg">Un siripu en entire universe ah like a thousand stars la light up pannum — adhu nee matum thaan pannuva da! 🌟</div>
+  </div>
+  <div class="wcard sr" style="transition-delay:.08s;">
+    <div class="wcard-top">
+      <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg" width="100%" height="185" style="display:block;">
+        <rect width="360" height="185" fill="#ffe0c0"/>
+        <rect x="8" y="18" width="85" height="95" rx="5" fill="#c5e3f5" stroke="#a0784a" stroke-width="3"/>
+        <line x1="50" y1="18" x2="50" y2="113" stroke="#a0784a" stroke-width="2"/>
+        <line x1="8" y1="65" x2="93" y2="65" stroke="#a0784a" stroke-width="2"/>
+        <rect x="9" y="19" width="83" height="93" fill="rgba(220,240,255,.45)"/>
+        <circle cx="22" cy="34" r="4" fill="#fff"/><circle cx="55" cy="28" r="3" fill="#fff"/>
+        <rect x="240" y="30" width="110" height="60" rx="5" fill="#d4a870"/>
+        <rect x="248" y="38" width="44" height="44" rx="3" fill="#c89050" stroke="#b07030" stroke-width="1"/>
+        <rect x="298" y="38" width="44" height="44" rx="3" fill="#c89050" stroke="#b07030" stroke-width="1"/>
+        <circle cx="270" cy="60" r="3" fill="#888"/><circle cx="320" cy="60" r="3" fill="#888"/>
+        <rect x="230" y="100" width="125" height="70" rx="4" fill="#e8c080"/>
+        <text x="250" y="92" font-size="20">🥄</text><text x="280" y="90" font-size="18">🍳</text><text x="310" y="88" font-size="16">🍴</text>
+        <text x="170" y="50" font-size="14" fill="#ff758f" opacity=".7">🩷</text>
+        <ellipse cx="138" cy="168" rx="32" ry="20" fill="#f8eced"/>
+        <circle cx="138" cy="140" r="23" fill="#faf2f3"/>
+        <ellipse cx="121" cy="123" rx="9" ry="11" fill="#ede0e1"/><ellipse cx="155" cy="122" rx="9" ry="11" fill="#ede0e1"/>
+        <ellipse cx="121" cy="123" rx="5" ry="6.5" fill="#ffb3c6"/><ellipse cx="155" cy="122" rx="5" ry="6.5" fill="#ffb3c6"/>
+        <ellipse cx="121" cy="112" rx="12" ry="7" fill="#ffb3c6" transform="rotate(-15 121 112)"/>
+        <ellipse cx="121" cy="112" rx="12" ry="7" fill="#ffb3c6" transform="rotate(15 121 112)"/>
+        <circle cx="121" cy="112" r="5" fill="#ff758f"/>
+        <path d="M130 139 Q138 148 146 139" stroke="#555" stroke-width="2" fill="none"/>
+        <ellipse cx="155" cy="139" rx="4" ry="4.5" fill="#555"/>
+        <ellipse cx="210" cy="168" rx="30" ry="19" fill="#d0d0d0"/>
+        <circle cx="210" cy="141" r="21" fill="#d8d8d8"/>
+        <ellipse cx="195" cy="126" rx="8" ry="10" fill="#c8c8c8"/><ellipse cx="225" cy="125" rx="8" ry="10" fill="#c8c8c8"/>
+        <ellipse cx="195" cy="126" rx="4.5" ry="6" fill="#ffb3c6"/><ellipse cx="225" cy="126" rx="4.5" ry="6" fill="#ffb3c6"/>
+        <circle cx="204" cy="140" r="4" fill="#555"/><circle cx="217" cy="140" r="4" fill="#555"/>
+        <circle cx="205.5" cy="139" r="1.6" fill="#fff"/><circle cx="218.5" cy="139" r="1.6" fill="#fff"/>
+        <path d="M204 147 Q210 153 217 147" stroke="#ff758f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="wnum">2</div><div class="wcm">Click me!</div>
+    </div>
+    <button class="wcard-btn" onclick="togW(this)">💕 Reason paakanum</button>
+    <div class="wcard-msg">Un sirippu sound — world la best music adhu! Nee sirichaa en day poora complete aaguthu Bujji! 🎵😂</div>
+  </div>
+  <div class="wcard sr" style="transition-delay:.16s;">
+    <div class="wcard-top">
+      <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg" width="100%" height="185" style="display:block;">
+        <rect width="360" height="185" fill="#f2d090"/>
+        <rect x="8" y="18" width="85" height="95" rx="5" fill="#c5e3f5" stroke="#a0784a" stroke-width="3"/>
+        <line x1="50" y1="18" x2="50" y2="113" stroke="#a0784a" stroke-width="2"/>
+        <line x1="8" y1="65" x2="93" y2="65" stroke="#a0784a" stroke-width="2"/>
+        <rect x="9" y="19" width="83" height="93" fill="rgba(220,240,255,.45)"/>
+        <circle cx="25" cy="38" r="4" fill="#fff"/>
+        <rect x="262" y="55" width="90" height="90" rx="8" fill="#8B5E3C"/>
+        <rect x="273" y="66" width="68" height="68" rx="5" fill="#1a1a1a"/>
+        <ellipse cx="307" cy="126" rx="26" ry="10" fill="#ff6600"/>
+        <ellipse cx="307" cy="120" rx="18" ry="14" fill="#ff9900"/>
+        <ellipse cx="307" cy="115" rx="11" ry="9" fill="#ffcc00"/>
+        <text x="180" y="55" font-size="14" fill="#ff758f" opacity=".7">🩷</text>
+        <ellipse cx="148" cy="168" rx="32" ry="20" fill="#f8eced"/>
+        <circle cx="148" cy="140" r="23" fill="#faf2f3"/>
+        <ellipse cx="131" cy="123" rx="9" ry="11" fill="#ede0e1"/><ellipse cx="165" cy="122" rx="9" ry="11" fill="#ede0e1"/>
+        <ellipse cx="131" cy="123" rx="5" ry="6.5" fill="#ffb3c6"/><ellipse cx="165" cy="122" rx="5" ry="6.5" fill="#ffb3c6"/>
+        <ellipse cx="131" cy="112" rx="12" ry="7" fill="#ffb3c6" transform="rotate(-15 131 112)"/>
+        <ellipse cx="131" cy="112" rx="12" ry="7" fill="#ffb3c6" transform="rotate(15 131 112)"/>
+        <circle cx="131" cy="112" r="5" fill="#ff758f"/>
+        <path d="M139 138 Q144 134 149 138" stroke="#555" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="156" cy="139" r="4.5" fill="#555"/><circle cx="157.5" cy="138" r="1.8" fill="#fff"/>
+        <path d="M142 146 Q148 152 155 146" stroke="#ff758f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="135" cy="146" rx="7" ry="4.5" fill="#ffb3c6" opacity=".5"/>
+        <ellipse cx="161" cy="146" rx="7" ry="4.5" fill="#ffb3c6" opacity=".5"/>
+        <ellipse cx="214" cy="168" rx="30" ry="19" fill="#d0d0d0"/>
+        <circle cx="214" cy="141" r="21" fill="#d8d8d8"/>
+        <ellipse cx="199" cy="126" rx="8" ry="10" fill="#c8c8c8"/><ellipse cx="229" cy="125" rx="8" ry="10" fill="#c8c8c8"/>
+        <ellipse cx="199" cy="126" rx="4.5" ry="6" fill="#ffb3c6"/><ellipse cx="229" cy="126" rx="4.5" ry="6" fill="#ffb3c6"/>
+        <circle cx="208" cy="140" r="4" fill="#555"/><circle cx="221" cy="140" r="4" fill="#555"/>
+        <circle cx="209.5" cy="139" r="1.6" fill="#fff"/><circle cx="222.5" cy="139" r="1.6" fill="#fff"/>
+        <path d="M208 147 Q214 153 221 147" stroke="#ff758f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="238" cy="118" r="10" fill="#d0d0d0"/>
+        <ellipse cx="232" cy="112" rx="5" ry="6" fill="#d0d0d0"/>
+        <ellipse cx="244" cy="112" rx="5" ry="6" fill="#d0d0d0"/>
+      </svg>
+      <div class="wnum">3</div><div class="wcm">Click me!</div>
+    </div>
+    <button class="wcard-btn" onclick="togW(this)">💕 Reason paakanum</button>
+    <div class="wcard-msg">Un way of laughing makes everything feel magical — ordinary moments ah extraordinary ah feel panna vaikkura adhu nee matum thaan! ✨</div>
+  </div>
+  <div class="wcard sr" style="transition-delay:.24s;">
+    <div class="wcard-top-plain" style="background:linear-gradient(135deg,#ffd6e7,#ffb3c6);">
+      🏠❄️🔥<div class="wnum">4</div><div class="wcm">Click me!</div>
+    </div>
+    <button class="wcard-btn" onclick="togW(this)">💕 Reason paakanum</button>
+    <div class="wcard-msg">Un kindness — unnala touch aagura ellaru ku theriyum. Nee romba soft-hearted person — en ku especially! 🩷</div>
+  </div>
+  <div class="wcard sr" style="transition-delay:.32s;">
+    <div class="wcard-top-plain" style="background:linear-gradient(135deg,#c8f5c8,#a5d6a7);">
+      ☀️🌸😊<div class="wnum">5</div><div class="wcm">Click me!</div>
+    </div>
+    <button class="wcard-btn" onclick="togW(this)">💕 Reason paakanum</button>
+    <div class="wcard-msg">Even cloudy days la nee kooda irundhaa sunshine mathiri feel aaguthu — un presence alone en heart ah warm pannidum! ☀️</div>
+  </div>
+  <div class="wcard sr" style="transition-delay:.40s;">
+    <div class="wcard-top-plain" style="background:linear-gradient(135deg,#f4d9a0,#f8c26a);">
+      🔥🩷🐱<div class="wnum">6</div><div class="wcm">Click me!</div>
+    </div>
+    <button class="wcard-btn" onclick="togW(this)">💕 Reason paakanum</button>
+    <div class="wcard-msg">Un hug — oru long journey kizha veetukku vantha mathiri feel aaguthu. En ku always safe feeling Bujji! 🤗</div>
+  </div>
+  <svg class="wave" viewBox="0 0 430 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,28 Q108,0 215,28 Q322,56 430,28 L430,48 L0,48Z" fill="#ece0ff"/>
+  </svg>
+</section>
+ 
+<section id="s4">
+  <h2 class="sr">Unnaku Theriyuma? ✨</h2>
+  <div class="car-wrap sr">
+    <div class="car-trk" id="ctrk">
+      <div class="dcard"><div class="dcard-ico">🩷</div><h3>Love Language</h3><p>"Bujji" — adhu world la sweetest name ever. Nee ku adu perfectly fit aaguthu — nee thaan en ku therinja most lovable person! 💕</p></div>
+      <div class="dcard"><div class="dcard-ico">⭐</div><h3>Perfect Timing</h3><p>March 18 — spring season start aagura beautiful day da! Un birthday — love nirainja, flowers maadiri blooming aagura oru special celebration! 🌸</p></div>
+      <div class="dcard"><div class="dcard-ico">🎈</div><h3>Celebrate Together</h3><p>Un birthday celebrate panna best way? Nee en world ah sweeter place aakura reasons ellam un ku remind panrathu! Nee best da Bujji! 💖</p></div>
+      <div class="dcard"><div class="dcard-ico">🌙</div><h3>Stars Align Aachi</h3><p>Nee putta naala ellam stars align aayiduchu — adhaan nee this world la irukkura most magical, most precious person da! ✨</p></div>
+    </div>
+  </div>
+  <div class="car-nav sr">
+    <button class="carb" onclick="prevCar()">‹</button>
+    <div class="cdots" id="cdts"><div class="cdot on"></div><div class="cdot"></div><div class="cdot"></div><div class="cdot"></div></div>
+    <button class="carb" onclick="nextCar()">›</button>
+  </div>
+  <svg class="wave" viewBox="0 0 430 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:36px;">
+    <path d="M0,14 Q108,48 215,14 Q322,-20 430,14 L430,48 L0,48Z" fill="#fff5fb"/>
+  </svg>
+</section>
+ 
+<section id="s5">
+  <div class="s5wm"><span class="s5wt">CUTIE PIE</span><span class="s5wt">PRECIOUS</span></div>
+  <svg class="s5bg" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M140 165 Q55 105 38 62 Q18 18 72 20 Q106 20 140 62 Q174 20 208 20 Q262 18 242 62 Q225 105 140 165Z" fill="#ff758f"/>
+    <path d="M38 68 Q-5 50 8 96 Q20 132 72 112Z" fill="#ffb3c6"/>
+    <path d="M242 68 Q285 50 272 96 Q260 132 208 112Z" fill="#ffb3c6"/>
+    <text x="110" y="105" font-size="22" fill="rgba(255,255,255,.8)" font-family="Arial">LOVE</text>
+  </svg>
+  <h2 class="sr">Birthday Cuteness Detector</h2>
+  <p class="s5sub sr">Un birthday cuteness measure panna — hold pannidu!</p>
+  <div class="s5labs sr"><span>Cute</span><span>Super Cute</span><span>Ultra Cute</span><span>Maximum Birthday Bujji</span></div>
+  <div class="pbo sr"><div class="pbi" id="pbi"></div></div>
+  <div class="hbwrap sr">
+    <button class="hbtn" onmousedown="hStart()" onmouseup="hStop()" onmouseleave="hStop()" ontouchstart="hStart(event)" ontouchend="hStop()">Hold Me!</button>
+  </div>
+  <div class="s5res sr" id="s5r">MAXIMUM BIRTHDAY BUJJI DETECTED! 💛 Nee absolutely adorable da!</div>
+  <svg class="wave" viewBox="0 0 430 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:36px;">
+    <path d="M0,24 Q108,48 215,24 Q322,0 430,24 L430,48 L0,48Z" fill="#ffe4ed"/>
+  </svg>
+</section>
+ 
+<section id="s6">
+  <h2 class="sr">Paw Prints Pidi! 🐾</h2>
+  <p class="s6sub sr">Paw prints disappear aaguratha munnadi click pannidu!</p>
+  <div class="gstats">
+    <div class="gsb"><div class="gsl">Score</div><div class="gsv" id="gscore">0</div></div>
+    <div class="gsb"><div class="gsl">Time</div><div class="gsv" id="gtimer">30</div></div>
+  </div>
+  <div class="gboard" id="gboard">
+    <div class="gover-box" id="goverbox" style="display:flex;">
+      <h3>Amazing! 🎉</h3>
+      <p id="govermsg">Vilayaadalam! Score pannuvom!</p>
+      <button class="pa-btn" onclick="startGame()">Mela oru thadavai vilayadu! 🐾</button>
+    </div>
+  </div>
+  <div class="balloon-row">
+    <span style="left:8%;bottom:0;font-size:2rem;animation:bsway 4s ease-in-out infinite;">🩷</span>
+    <span style="right:12%;bottom:4px;font-size:2.2rem;animation:bsway 5s ease-in-out infinite;animation-delay:1s;">🟡</span>
+  </div>
+  <svg class="wave" viewBox="0 0 430 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:4px;">
+    <path d="M0,24 Q108,0 215,24 Q322,48 430,24 L430,48 L0,48Z" fill="#ffe0ec"/>
+  </svg>
+</section>
+ 
+<section id="s7">
+  <span class="baloon" style="left:7%;top:8%;animation-duration:4s;font-size:2rem;">🩷</span>
+  <span class="baloon" style="right:9%;top:10%;animation-duration:5.5s;animation-delay:1s;font-size:2.2rem;">🟡</span>
+  <span class="baloon" style="left:4%;top:52%;animation-duration:5s;animation-delay:.5s;font-size:1.8rem;">🟢</span>
+  <span class="baloon" style="right:6%;top:56%;animation-duration:4.5s;animation-delay:2s;font-size:1.7rem;">🟠</span>
+  <span class="baloon" style="right:18%;top:32%;animation-duration:6s;font-size:1.5rem;">⚪</span>
+  <div class="triple-hearts sr">
+    <span class="th" style="font-size:3.8rem;">🩷</span>
+    <span class="th" style="font-size:3rem;margin-left:-12px;">🩷</span>
+    <span class="th" style="font-size:2.4rem;margin-left:-10px;">🩷</span>
+  </div>
+  <h2 class="sr">Happy Birthday, Bujji!</h2>
+  <p class="s7msg sr">Un special day love, warm hugs, sweet moments nirainja naalaaga irukattum. Nee thaan en life la irukkura most wonderful, most precious Bujji — entire world la! 💖</p>
+  <p class="s7from sr">With all my love,</p>
+  <p class="s7sig sr">Un Forever Admirer 💕</p>
+</section>
+ 
+<footer>
+  <div class="fhico">♥</div>
+  <p>En Bujji Birthday ku love la undo panna aachu</p>
+  <div class="fdate">March 18th, 2026</div>
+</footer>
+ 
+<script>
+const HE=['❤️','🩷','💕','💖','💗','✨','🌸'];
+function mkH(){const c=document.getElementById('hbg');const h=document.createElement('span');h.className='fhrt';h.textContent=HE[~~(Math.random()*HE.length)];h.style.cssText=`left:${Math.random()*100}%;font-size:${.7+Math.random()*1.1}rem;animation-duration:${5+Math.random()*7}s;animation-delay:${Math.random()*2}s;`;c.appendChild(h);setTimeout(()=>h.remove(),13000);}
+setInterval(mkH,650);
+const cv=document.getElementById('s2-cnv');const cc=cv.getContext('2d');let pts=[];
+function rsz(){const s=document.getElementById('s2');cv.width=s.offsetWidth;cv.height=s.offsetHeight;}
+rsz();window.addEventListener('resize',rsz);
+const COLS=['#ff6b9d','#ffd700','#7bc8f6','#b5ead7','#ff9aa2','#ffdac1','#fff','#c7ceea','#ffb3c6'];
+function addP(n=60){for(let i=0;i<n;i++)pts.push({x:Math.random()*cv.width,y:-10,w:4+Math.random()*7,h:6+Math.random()*10,c:COLS[~~(Math.random()*COLS.length)],vx:(Math.random()-.5)*2.8,vy:1.6+Math.random()*2.6,r:Math.random()*360,vr:(Math.random()-.5)*6});}
+function burstC(){addP(110);}
+addP(40);
+function animC(){cc.clearRect(0,0,cv.width,cv.height);pts=pts.filter(p=>p.y<cv.height+20);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cc.save();cc.translate(p.x,p.y);cc.rotate(p.r*Math.PI/180);cc.fillStyle=p.c;cc.fillRect(-p.w/2,-p.h/2,p.w,p.h);cc.restore();});requestAnimationFrame(animC);}
+animC();setInterval(()=>{if(pts.length<20)addP(30);},2800);
+function togW(btn){const m=btn.nextElementSibling;m.classList.toggle('open');btn.textContent=m.classList.contains('open')?'🙈 Maraichudu':'💕 Reason paakanum';const sp=btn.closest('.wcard').querySelector('.card-sparks');if(sp&&m.classList.contains('open')){for(let i=0;i<6;i++){const s=document.createElement('span');s.className='csp';s.textContent=['💕','✨','🌸','❤️','🩷'][~~(Math.random()*5)];s.style.cssText=`left:${10+Math.random()*80}%;top:${10+Math.random()*70}%;animation-delay:${Math.random()*.4}s;`;sp.appendChild(s);setTimeout(()=>s.remove(),1600);}}}
+let ci=0;const CT=4;
+function updCar(){document.getElementById('ctrk').style.transform=`translateX(-${ci*100}%)`;document.querySelectorAll('.cdot').forEach((d,i)=>d.classList.toggle('on',i===ci));}
+function nextCar(){ci=(ci+1)%CT;updCar();}
+function prevCar(){ci=(ci-1+CT)%CT;updCar();}
+setInterval(nextCar,4000);
+let hp=0,hi=null;
+function hStart(e){if(e)e.preventDefault();if(hi)return;hi=setInterval(()=>{hp=Math.min(100,hp+1.6);document.getElementById('pbi').style.width=hp+'%';if(hp>=100){document.getElementById('s5r').classList.add('show');hStop();}},50);}
+function hStop(){clearInterval(hi);hi=null;if(hp<100){let d=setInterval(()=>{hp=Math.max(0,hp-2.2);document.getElementById('pbi').style.width=hp+'%';if(hp<=0){clearInterval(d);document.getElementById('s5r').classList.remove('show');}},40);}}
+let score=0,tLeft=30,gRun=false,gInt=null,pInt=null;
+function startGame(){score=0;tLeft=30;gRun=true;document.getElementById('gscore').textContent='0';const tmr=document.getElementById('gtimer');tmr.textContent='30';tmr.classList.remove('red');document.getElementById('goverbox').style.display='none';document.querySelectorAll('.pp').forEach(p=>p.remove());gInt=setInterval(()=>{tLeft--;const t=document.getElementById('gtimer');t.textContent=tLeft;if(tLeft<=10)t.classList.add('red');if(tLeft<=0)endGame();},1000);pInt=setInterval(spawnPaw,720);}
+function spawnPaw(){if(!gRun)return;const b=document.getElementById('gboard');const bw=b.offsetWidth-50,bh=b.offsetHeight-50;const p=document.createElement('span');p.className='pp';p.textContent='🐾';p.style.left=(14+Math.random()*(bw-14))+'px';p.style.top=(14+Math.random()*(bh-14))+'px';p.onclick=()=>catchP(p);b.appendChild(p);setTimeout(()=>{if(p.parentNode){p.style.transition='opacity .35s';p.style.opacity='0';setTimeout(()=>p.remove(),350);}},1100);}
+function catchP(p){if(!gRun)return;score++;document.getElementById('gscore').textContent=score;const b=document.createElement('span');b.className='pburst';b.textContent='✨';b.style.left=p.style.left;b.style.top=p.style.top;document.getElementById('gboard').appendChild(b);setTimeout(()=>b.remove(),420);p.remove();}
+function endGame(){gRun=false;clearInterval(gInt);clearInterval(pInt);document.querySelectorAll('.pp').forEach(p=>p.remove());document.getElementById('govermsg').innerHTML=`Nee ${score} paw prints pididha!<br>Incredible! Nee thaan ultimate birthday Bujji champion da! 🏆`;document.getElementById('goverbox').style.display='flex';}
+new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting&&!gRun)startGame();});},{threshold:.25}).observe(document.getElementById('s6'));
+const sro=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});
+document.querySelectorAll('.sr,.wcard').forEach(el=>sro.observe(el));
+</script>
+</body>
+</html>
